@@ -1,0 +1,184 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+    overscroll-behavior-x: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #root {
+    max-width: 100%;
+    overflow-x: hidden;
+    min-height: 100dvh;
+  }
+}
+
+/* daisyUI-compatible token surface utilities + Studio multi-axis customization */
+.theme-canvas {
+  background-color: var(--color-base-100);
+  color: var(--color-base-content);
+  font-size: calc(1rem * var(--soufra-font-scale, 1));
+}
+
+.theme-surface {
+  background-color: var(--color-base-200);
+  border-color: var(--color-base-300);
+  border-radius: var(--radius-box);
+}
+
+.theme-canvas[data-surface-style="flat"] article,
+.theme-canvas[data-surface-style="flat"] .theme-surface {
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+
+.theme-canvas[data-surface-style="elevated"] article,
+.theme-canvas[data-surface-style="elevated"] .theme-surface {
+  box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.16), 0 4px 10px -4px rgba(0, 0, 0, 0.08);
+}
+
+.theme-canvas[data-surface-style="glass"] article,
+.theme-canvas[data-surface-style="glass"] .theme-surface {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 8px 24px -6px rgba(0, 0, 0, 0.12);
+}
+
+.theme-canvas[data-image-shape="square"] article img {
+  aspect-ratio: 1 / 1 !important;
+  object-fit: cover;
+}
+
+.theme-canvas[data-image-shape="circle"] article img {
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 9999px !important;
+  object-fit: cover;
+}
+
+.theme-canvas[data-image-shape="tall"] article img {
+  aspect-ratio: 3 / 4 !important;
+  object-fit: cover;
+}
+
+.theme-canvas[data-density="compact"] main,
+.theme-canvas[data-density="compact"] section {
+  letter-spacing: -0.005em;
+}
+
+.theme-canvas[data-density="spacious"] article {
+  padding: 1.35rem;
+}
+
+.theme-btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-primary-content);
+  border-radius: var(--radius-btn);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* 3D folded menu utilities */
+.perspective-1800 {
+  perspective: 1800px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.studio-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: rgba(120, 120, 128, 0.28);
+  border-radius: 9999px;
+}
+.studio-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 120, 128, 0.45);
+}
+
+/* Marquee & Magic UI animations */
+@keyframes soufraTickerLtr {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes soufraTickerRtl {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(50%);
+  }
+}
+
+@keyframes borderBeamSweep {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes shimmerSlide {
+  0% {
+    transform: translateX(-120%);
+  }
+  60%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+.animate-ticker-ltr {
+  animation: soufraTickerLtr 26s linear infinite;
+}
+
+.animate-ticker-rtl {
+  animation: soufraTickerRtl 26s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker-ltr,
+  .animate-ticker-rtl {
+    animation: none;
+  }
+}
